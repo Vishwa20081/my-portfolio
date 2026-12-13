@@ -1,0 +1,191 @@
+/* ---------- Variables ---------- */
+:root {
+  --navy: #0b3c5d;
+  --sea: #1d7a8c;
+  --sun: #f2b134;
+  --ink: #17232d;
+  --muted: #5b6b77;
+  --tint: #eef5f7;
+  --white: #ffffff;
+  --radius: 14px;
+}
+
+/* ---------- Reset ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Outfit", Arial, sans-serif;
+  color: var(--ink);
+  line-height: 1.6;
+  background: var(--white);
+}
+img { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--tint); }
+a { text-decoration: none; color: inherit; }
+
+/* ---------- Layout helpers ---------- */
+.container { width: min(1120px, 92%); margin: 0 auto; }
+.section { padding: 90px 0; }
+.section-tint { background: var(--tint); }
+.section h2 { font-size: 2.2rem; font-weight: 600; color: var(--navy); }
+.section-text { color: var(--muted); margin: 8px 0 40px; max-width: 55ch; }
+.section h2 + .grid { margin-top: 40px; }
+
+.grid { display: grid; gap: 24px; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  background: var(--sun);
+  color: var(--navy);
+  font: inherit;
+  font-weight: 600;
+  padding: 13px 28px;
+  border: 2px solid var(--sun);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.btn:hover { background: var(--navy); border-color: var(--navy); color: var(--white); }
+.btn-small { padding: 8px 20px; }
+.btn-outline { background: transparent; border-color: var(--white); color: var(--white); }
+.btn-outline:hover { background: var(--white); border-color: var(--white); color: var(--navy); }
+
+/* ---------- Header ---------- */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 5%;
+  background: rgba(11, 60, 93, 0.92);
+  backdrop-filter: blur(6px);
+}
+.logo { font-size: 1.5rem; font-weight: 700; color: var(--white); letter-spacing: 0.5px; }
+.nav { display: flex; align-items: center; gap: 28px; }
+.nav a { color: var(--white); font-weight: 400; }
+.nav a:hover { color: var(--sun); }
+.nav .btn { color: var(--navy); }
+.nav .btn:hover { color: var(--white); }
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 5% 80px;
+  background:
+    linear-gradient(90deg, rgba(11, 60, 93, 0.85) 0%, rgba(11, 60, 93, 0.35) 70%),
+    url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=80")
+    center / cover no-repeat;
+  background-color: var(--navy);
+  color: var(--white);
+}
+.hero-content { max-width: 600px; }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.1; font-weight: 700; margin-bottom: 20px; }
+.hero p { font-size: 1.15rem; font-weight: 300; margin-bottom: 32px; }
+.hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* ---------- Destinations ---------- */
+.destination {
+  position: relative;
+  height: 360px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.destination img { transition: transform 0.4s; }
+.destination:hover img { transform: scale(1.06); }
+.destination-label {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 50px 20px 18px;
+  color: var(--white);
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.destination-label h3 { font-size: 1.4rem; font-weight: 600; }
+.destination-label span { font-size: 0.95rem; color: var(--sun); }
+
+/* ---------- Package cards ---------- */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(11, 60, 93, 0.1);
+}
+.card img { height: 220px; }
+.card-body { padding: 24px; }
+.card-body h3 { font-size: 1.3rem; color: var(--navy); margin-bottom: 8px; }
+.card-body p { color: var(--muted); margin-bottom: 20px; }
+.card-footer { display: flex; justify-content: space-between; align-items: center; }
+.card-footer strong { font-size: 1.5rem; color: var(--sea); }
+
+/* ---------- Why us ---------- */
+.feature { border-left: 4px solid var(--sun); padding-left: 20px; }
+.feature h3 { color: var(--navy); font-size: 1.25rem; margin-bottom: 6px; }
+.feature p { color: var(--muted); }
+
+/* ---------- Contact ---------- */
+.contact { background: var(--navy); color: var(--white); }
+.contact h2 { color: var(--white); }
+.contact .section-text { color: #c5d6e0; margin-bottom: 24px; }
+.contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.contact-info { line-height: 2; }
+
+.form {
+  background: var(--white);
+  color: var(--ink);
+  padding: 32px;
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.form label { font-weight: 500; font-size: 0.95rem; margin-top: 8px; }
+.form input,
+.form select,
+.form textarea {
+  font: inherit;
+  padding: 12px 14px;
+  border: 1.5px solid #cfdbe2;
+  border-radius: 10px;
+  background: var(--white);
+}
+.form input:focus,
+.form select:focus,
+.form textarea:focus,
+.btn:focus-visible,
+.nav a:focus-visible {
+  outline: 3px solid var(--sea);
+  outline-offset: 2px;
+}
+.form .btn { margin-top: 18px; }
+
+/* ---------- Footer ---------- */
+.footer { background: #082a42; color: #9fb6c4; text-align: center; padding: 24px; font-size: 0.9rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: 1fr; }
+  .contact-inner { grid-template-columns: 1fr; gap: 36px; }
+}
+
+@media (max-width: 640px) {
+  .header { flex-direction: column; gap: 8px; padding: 12px 5%; }
+  .nav { gap: 16px; font-size: 0.95rem; }
+  .grid-4 { grid-template-columns: 1fr; }
+  .destination { height: 280px; }
+  .section { padding: 64px 0; }
+  .hero { padding-top: 150px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
